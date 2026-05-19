@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Ajouter une formation</h2>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="titre" placeholder="Titre de la formation" required>
+    <input type="number" name="duree" placeholder="Durée en heures" required>
+    <input type="number" name="prix" step="0.01" placeholder="Prix (MAD)" required>
+    <button type="submit">Ajouter</button>
+    <a href="{% url 'liste_formations' %}" class="btn btn-danger" style="margin-left:8px;">Annuler</a>
+</form>
+{% endblock %}

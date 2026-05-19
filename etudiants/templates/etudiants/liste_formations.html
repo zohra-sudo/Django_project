@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Liste des formations</h1>
+
+<ul>
+
+{% for formation in formations %}
+
+<li>
+
+    {{ formation.titre }}
+    -
+    {{ formation.duree }} h
+    -
+    {{ formation.prix }} DH
+
+    <a href="/etudiants/inscription/{{ formation.id }}/">
+        S'inscrire
+    </a>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord — Formations{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h1 class="page-title"><i class="fas fa-layer-group me-2" style="color:var(--accent)"></i>Catalogue des Formations</h1>
+    <p class="page-subtitle">Gérez l'ensemble des formations disponibles sur la plateforme</p>
+  </div>
+  <a href="{% url 'ajouter_formation' %}" class="btn btn-primary">
+    <i class="fas fa-plus me-2"></i>Nouvelle formation
+  </a>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card text-center p-3">
+      <div style="font-size:2rem;color:var(--accent)"><i class="fas fa-book-open"></i></div>
+      <div style="font-size:1.8rem;font-weight:700;color:var(--primary)">{{ formations.count }}</div>
+      <div class="text-muted small">Formations actives</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center p-3">
+      <div style="font-size:2rem;color:#059669"><i class="fas fa-users"></i></div>
+      <div style="font-size:1.8rem;font-weight:700;color:var(--primary)">
+        {% for f in formations %}{% if forloop.first %}{{ f.etudiants.count }}{% endif %}{% endfor %}
+      </div>
+      <div class="text-muted small">Étudiants inscrits</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center p-3">
+      <div style="font-size:2rem;color:#f59e0b"><i class="fas fa-star"></i></div>
+      <div style="font-size:1.8rem;font-weight:700;color:var(--primary)">Admin</div>
+      <div class="text-muted small">Votre rôle</div>
+    </div>
+  </div>
+</div>
+
+{% if formations %}
+<div class="card">
+  <div class="card-header d-flex align-items-center gap-2">
+    <i class="fas fa-table"></i> Liste des formations
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Titre</th>
+            <th>Durée</th>
+            <th>Prix</th>
+            <th>Inscrits</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for formation in formations %}
+          <tr>
+            <td><span class="badge bg-secondary">{{ forloop.counter }}</span></td>
+            <td><strong>{{ formation.titre }}</strong></td>
+            <td><i class="fas fa-clock me-1 text-muted"></i>{{ formation.duree }}h</td>
+            <td><i class="fas fa-tag me-1 text-muted"></i>{{ formation.prix }} MAD</td>
+            <td>
+              <span class="badge" style="background:rgba(79,70,229,0.1);color:var(--accent)">
+                {{ formation.etudiants.count }} étudiant(s)
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <a href="{% url 'modifier_formation' formation.pk %}" class="btn btn-warning btn-sm">
+                  <i class="fas fa-edit"></i>
+                </a>
+                <a href="{% url 'supprimer_formation' formation.pk %}" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="card text-center p-5">
+  <i class="fas fa-inbox fa-3x mb-3" style="color:var(--muted)"></i>
+  <h5 style="color:var(--muted)">Aucune formation pour l'instant</h5>
+  <p class="text-muted small">Commencez par créer votre première formation.</p>
+  <a href="{% url 'ajouter_formation' %}" class="btn btn-primary mt-2">
+    <i class="fas fa-plus me-2"></i>Créer une formation
+  </a>
+</div>
+{% endif %}
+{% endblock %}

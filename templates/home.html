@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Bienvenue, {{ user.username }} 👋</h2>
+{% if user.is_staff %}
+    <p>Vous êtes connecté en tant qu'<strong>Administrateur</strong>.</p>
+    <a href="{% url 'liste_formations' %}" class="btn">📋 Gérer les formations</a>
+{% else %}
+    <p>Vous êtes connecté en tant qu'<strong>Étudiant</strong>.</p>
+    <a href="{% url 'liste_formations_etudiant' %}" class="btn btn-success">📚 Voir les formations disponibles</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ titre }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="mb-4">
+      <h1 class="page-title"><i class="fas fa-pen me-2" style="color:var(--accent)"></i>{{ titre }}</h1>
+      <p class="page-subtitle">Remplissez les informations de la formation</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><i class="fas fa-form me-2"></i>Informations de la formation</div>
+      <div class="card-body p-4">
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div class="text-danger small mt-1">{{ field.errors }}</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary flex-fill">
+              <i class="fas fa-save me-2"></i>Enregistrer
+            </button>
+            <a href="{% url 'dashboard_formations' %}" class="btn btn-outline-secondary flex-fill">
+              <i class="fas fa-times me-2"></i>Annuler
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

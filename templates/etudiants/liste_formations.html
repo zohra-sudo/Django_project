@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Formations disponibles{% endblock %}
+{% block content %}
+
+<div class="mb-4">
+  <h1 class="page-title"><i class="fas fa-graduation-cap me-2" style="color:var(--accent)"></i>Formations Disponibles</h1>
+  <p class="page-subtitle">Choisissez une formation et inscrivez-vous en un clic</p>
+</div>
+
+{% if etudiant and etudiant.formation %}
+<div class="alert alert-success d-flex align-items-center gap-2 mb-4">
+  <i class="fas fa-check-circle fa-lg"></i>
+  <div>
+    Vous êtes inscrit(e) à : <strong>{{ etudiant.formation.titre }}</strong>
+    — <a href="{% url 'mes_formations' %}" class="alert-link">Voir mon inscription</a>
+  </div>
+</div>
+{% endif %}
+
+{% if formations %}
+<div class="row g-4">
+  {% for formation in formations %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div style="width:44px;height:44px;background:rgba(79,70,229,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+            📚
+          </div>
+          <span style="font-size:1.1rem;font-weight:700;color:var(--accent)">{{ formation.prix }} MAD</span>
+        </div>
+        <h5 style="font-weight:700;color:var(--primary);margin-bottom:0.5rem;">{{ formation.titre }}</h5>
+        {% if formation.description %}
+          <p class="text-muted small mb-3">{{ formation.description|truncatewords:15 }}</p>
+        {% endif %}
+        <div class="d-flex gap-3 mb-4">
+          <span class="text-muted small"><i class="fas fa-clock me-1"></i>{{ formation.duree }}h</span>
+          <span class="text-muted small"><i class="fas fa-users me-1"></i>{{ formation.etudiants.count }} inscrit(s)</span>
+        </div>
+        {% if etudiant and etudiant.formation == formation %}
+          <button class="btn btn-success w-100" disabled>
+            <i class="fas fa-check me-2"></i>Inscrit(e)
+          </button>
+        {% else %}
+          <a href="{% url 's_inscrire' formation.pk %}" class="btn btn-primary w-100">
+            <i class="fas fa-plus-circle me-2"></i>S'inscrire
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card text-center p-5">
+  <i class="fas fa-inbox fa-3x mb-3" style="color:var(--muted)"></i>
+  <h5 style="color:var(--muted)">Aucune formation disponible</h5>
+  <p class="text-muted small">Revenez plus tard !</p>
+</div>
+{% endif %}
+{% endblock %}

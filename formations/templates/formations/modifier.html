@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Modifier la formation</h2>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="titre" value="{{ formation.titre }}" required>
+    <input type="number" name="duree" value="{{ formation.duree }}" required>
+    <input type="number" name="prix" step="0.01" value="{{ formation.prix }}" required>
+    <button type="submit">Enregistrer</button>
+    <a href="{% url 'liste_formations' %}" class="btn btn-danger" style="margin-left:8px;">Annuler</a>
+</form>
+{% endblock %}
